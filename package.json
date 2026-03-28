@@ -1,4 +1,20 @@
 {
   "name": "nekotube",
-  "packageManager": "yarn@4.13.0"
+  "packageManager": "yarn@4.13.0",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "concurrently \"yarn workspace backend dev\" \"yarn workspace frontend dev\"",
+    "dev:backend": "yarn workspace backend dev",
+    "dev:frontend": "yarn workspace frontend dev",
+    "prisma:generate": "yarn workspace backend prisma:generate",
+    "prisma:migrate": "yarn workspace backend prisma:migrate",
+    "prisma:seed": "yarn workspace backend prisma:seed"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
 }
