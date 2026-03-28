@@ -13,7 +13,6 @@ import {
   TextInput,
   Textarea,
   Select,
-  MultiSelect,
   Group,
   Box,
   Loader,
@@ -39,13 +38,11 @@ export default function AdminPage() {
     url: '',
     thumbnail: '',
     categoryId: '',
-    tagIds: [] as string[],
     duration: '',
   });
 
   const { data: videosData, isLoading: videosLoading } = useVideos({ limit: 100 });
   const { data: categories } = useCategories();
-  const { data: tags } = useTags();
   const createMutation = useCreateVideo();
   const updateMutation = useUpdateVideo();
   const deleteMutation = useDeleteVideo();
@@ -74,7 +71,6 @@ export default function AdminPage() {
       url: video.url,
       thumbnail: video.thumbnail || '',
       categoryId: video.categoryId,
-      tagIds: video.tags.map((t) => t.id),
       duration: video.duration?.toString() || '',
     });
     setModalOpened(true);
@@ -168,7 +164,6 @@ export default function AdminPage() {
             <Table.Th>Thumbnail</Table.Th>
             <Table.Th>{t('admin.title')}</Table.Th>
             <Table.Th>{t('admin.category')}</Table.Th>
-            <Table.Th>{t('admin.tags')}</Table.Th>
             <Table.Th>Views</Table.Th>
             <Table.Th>Actions</Table.Th>
           </Table.Tr>
@@ -187,16 +182,7 @@ export default function AdminPage() {
               </Table.Td>
               <Table.Td>{video.title}</Table.Td>
               <Table.Td>
-                <Badge>{video.category.name}</Badge>
-              </Table.Td>
-              <Table.Td>
-                <Group gap="xs">
-                  {video.tags.slice(0, 3).map((tag) => (
-                    <Badge key={tag.id} variant="outline" size="sm">
-                      {tag.name}
-                    </Badge>
-                  ))}
-                </Group>
+                <Badge>{video.category?.name || 'Unknown'}</Badge>
               </Table.Td>
               <Table.Td>{video.views.toLocaleString()}</Table.Td>
               <Table.Td>
@@ -272,16 +258,6 @@ export default function AdminPage() {
             value={formData.categoryId}
             onChange={(value) =>
               setFormData({ ...formData, categoryId: value || '' })
-            }
-            mb="md"
-          />
-
-          <MultiSelect
-            label={t('admin.tags')}
-            data={tags?.map((t) => ({ value: t.id, label: t.name })) || []}
-            value={formData.tagIds}
-            onChange={(value) =>
-              setFormData({ ...formData, tagIds: value as string[] })
             }
             mb="md"
           />

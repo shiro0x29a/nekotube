@@ -1,5 +1,5 @@
 import axios from 'axios';
-import type { Video, Category, Tag, PaginationResponse, AuthResponse } from '@/types';
+import type { Video, Category, PaginationResponse, AuthResponse } from '@/types';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
 
@@ -24,7 +24,6 @@ export const videosApi = {
     limit?: number;
     search?: string;
     categoryId?: string;
-    tagId?: string;
   }): Promise<PaginationResponse<Video>> => {
     const { data } = await api.get('/videos', { params });
     return data;
@@ -57,13 +56,6 @@ export const categoriesApi = {
   },
   getBySlug: async (slug: string): Promise<Category> => {
     const { data } = await api.get(`/categories/slug/${slug}`);
-    return data;
-  },
-};
-
-export const tagsApi = {
-  getAll: async (): Promise<Tag[]> => {
-    const { data } = await api.get('/tags');
     return data;
   },
 };

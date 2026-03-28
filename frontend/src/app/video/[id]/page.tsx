@@ -11,14 +11,15 @@ import {
   Loader,
   Center,
   AspectRatio,
-  Stack,
 } from '@mantine/core';
 import { IconEye } from '@tabler/icons-react';
 import { useVideo } from '@/hooks/useQueries';
+import { useRouter } from 'next/navigation';
 
 export default function VideoPage() {
   const params = useParams();
   const id = params.id as string;
+  const router = useRouter();
   const { data: video, isLoading } = useVideo(id);
 
   if (isLoading) {
@@ -46,6 +47,10 @@ export default function VideoPage() {
     return `${mins}:${secs.toString().padStart(2, '0')}`;
   };
 
+  const handleCategoryClick = () => {
+    router.push(`/categories/${video.category?.id || ''}`);
+  };
+
   return (
     <Container py="xl" size="lg">
       <AspectRatio ratio={16 / 9} mb="lg">
@@ -62,14 +67,15 @@ export default function VideoPage() {
       </Title>
 
       <Group mb="lg" gap="sm">
-        <Badge variant="light" color="violet" size="lg">
-          {video.category.name}
+        <Badge
+          variant="light"
+          color="violet"
+          size="lg"
+          style={{ cursor: 'pointer' }}
+          onClick={handleCategoryClick}
+        >
+          {video.category?.name || 'Unknown'}
         </Badge>
-        {video.tags.map((tag) => (
-          <Badge key={tag.id} variant="outline" size="lg">
-            {tag.name}
-          </Badge>
-        ))}
       </Group>
 
       <Group gap="xl" mb="lg">

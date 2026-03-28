@@ -17,16 +17,6 @@ export interface Category {
   videos?: Video[];
 }
 
-export interface Tag {
-  id: string;
-  name: string;
-  nameRu: string;
-  slug: string;
-  _count?: {
-    videos: number;
-  };
-}
-
 export interface Video {
   id: string;
   title: string;
@@ -37,7 +27,6 @@ export interface Video {
   views: number;
   categoryId: string;
   category: Category;
-  tags: Tag[];
   createdAt: string;
   updatedAt: string;
 }

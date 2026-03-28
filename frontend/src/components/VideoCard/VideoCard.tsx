@@ -5,6 +5,7 @@ import { Card, Image, Text, Group, Badge, Box } from '@mantine/core';
 import { IconEye } from '@tabler/icons-react';
 import Link from 'next/link';
 import type { Video } from '@/types';
+import { useRouter } from 'next/navigation';
 
 interface VideoCardProps {
   video: Video;
@@ -12,6 +13,7 @@ interface VideoCardProps {
 
 export function VideoCard({ video }: VideoCardProps) {
   const { t } = useTranslation();
+  const router = useRouter();
 
   const formatDuration = (seconds?: number) => {
     if (!seconds) return '';
@@ -36,6 +38,12 @@ export function VideoCard({ video }: VideoCardProps) {
       return `https://img.youtube.com/vi/${match[1]}/mqdefault.jpg`;
     }
     return video.thumbnail || 'https://placekitten.com/640/360';
+  };
+
+  const handleCategoryClick = (e: React.MouseEvent, categoryId: string) => {
+    e.preventDefault();
+    e.stopPropagation();
+    router.push(`/categories/${categoryId}`);
   };
 
   return (
@@ -73,14 +81,15 @@ export function VideoCard({ video }: VideoCardProps) {
           </Text>
 
           <Group mt="xs" gap="xs">
-            <Badge variant="light" color="violet" size="sm">
-              {video.category.name}
+            <Badge
+              variant="light"
+              color="violet"
+              size="sm"
+              style={{ cursor: 'pointer' }}
+              onClick={(e) => handleCategoryClick(e, video.category?.id || '')}
+            >
+              {video.category?.name || 'Unknown'}
             </Badge>
-            {video.tags.slice(0, 2).map((tag) => (
-              <Badge key={tag.id} variant="outline" size="sm">
-                {tag.name}
-              </Badge>
-            ))}
           </Group>
 
           <Group mt="xs" gap="xs">

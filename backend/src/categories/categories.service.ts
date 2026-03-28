@@ -21,7 +21,7 @@ export class CategoriesService {
       where: { id },
       include: {
         videos: {
-          include: { tags: true },
+          include: {},
         },
         _count: {
           select: { videos: true },
@@ -35,7 +35,7 @@ export class CategoriesService {
       where: { slug },
       include: {
         videos: {
-          include: { tags: true },
+          include: {},
         },
       },
     });

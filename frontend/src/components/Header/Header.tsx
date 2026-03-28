@@ -84,14 +84,9 @@ export function Header() {
                 </Menu.Dropdown>
               </Menu>
             ) : (
-              <Group>
-                <Link href="/login" style={{ textDecoration: 'none' }}>
-                  <Button variant="subtle">{t('nav.login')}</Button>
-                </Link>
-                <Link href="/register" style={{ textDecoration: 'none' }}>
-                  <Button color="violet">{t('nav.register')}</Button>
-                </Link>
-              </Group>
+              <Link href="/login" style={{ textDecoration: 'none' }}>
+                <Button variant="subtle">{t('nav.login')}</Button>
+              </Link>
             )}
           </Group>
         </Group>

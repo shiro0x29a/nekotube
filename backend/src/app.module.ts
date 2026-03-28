@@ -5,7 +5,6 @@ import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
 import { VideosModule } from './videos/videos.module';
 import { CategoriesModule } from './categories/categories.module';
-import { TagsModule } from './tags/tags.module';
 
 @Module({
   imports: [
@@ -17,7 +16,6 @@ import { TagsModule } from './tags/tags.module';
     UsersModule,
     VideosModule,
     CategoriesModule,
-    TagsModule,
   ],
 })
 export class AppModule {}

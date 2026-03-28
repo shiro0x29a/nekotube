@@ -1,8 +1,8 @@
 'use client';
 
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { videosApi, categoriesApi, tagsApi, authApi } from '@/lib/api';
-import type { Video, Category, Tag } from '@/types';
+import { videosApi, categoriesApi, authApi } from '@/lib/api';
+import type { Video, Category } from '@/types';
 
 export function useVideos(params?: {
   page?: number;
@@ -76,13 +76,6 @@ export function useCategoryBySlug(slug: string) {
     queryKey: ['category-slug', slug],
     queryFn: () => categoriesApi.getBySlug(slug),
     enabled: !!slug,
-  });
-}
-
-export function useTags() {
-  return useQuery({
-    queryKey: ['tags'],
-    queryFn: tagsApi.getAll,
   });
 }
 

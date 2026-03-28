@@ -25,9 +25,8 @@ export class VideosController {
     @Query('limit') limit?: number,
     @Query('search') search?: string,
     @Query('categoryId') categoryId?: string,
-    @Query('tagId') tagId?: string,
   ) {
-    return this.videosService.findAll({ page, limit, search, categoryId, tagId });
+    return this.videosService.findAll({ page, limit, search, categoryId });
   }
 
   @Get(':id')

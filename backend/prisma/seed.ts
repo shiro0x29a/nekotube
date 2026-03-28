@@ -4,22 +4,16 @@ import * as bcrypt from 'bcrypt';
 const prisma = new PrismaClient();
 
 const categories = [
-  { name: 'Funny Cats', nameRu: 'Смешные коты', slug: 'funny-cats', description: 'Hilarious cat moments' },
-  { name: 'Cute Kittens', nameRu: 'Милые котята', slug: 'cute-kittens', description: 'Adorable kitten videos' },
-  { name: 'Cat Compilations', nameRu: 'Подборки с котами', slug: 'cat-compilations', description: 'Best cat compilations' },
-  { name: 'Cats vs Dogs', nameRu: 'Коты против собак', slug: 'cats-vs-dogs', description: 'Epic battles' },
-  { name: 'Sleeping Cats', nameRu: 'Спящие коты', slug: 'sleeping-cats', description: 'Peaceful sleeping cats' },
-];
-
-const tags = [
-  { name: 'Funny', nameRu: 'Смешно', slug: 'funny' },
-  { name: 'Cute', nameRu: 'Мило', slug: 'cute' },
-  { name: 'Amazing', nameRu: 'Удивительно', slug: 'amazing' },
-  { name: 'Derpy', nameRu: 'Нелепо', slug: 'derpy' },
-  { name: 'Playful', nameRu: 'Игриво', slug: 'playful' },
-  { name: 'Lazy', nameRu: 'Лениво', slug: 'lazy' },
-  { name: 'Jumping', nameRu: 'Прыжки', slug: 'jumping' },
-  { name: 'Hunting', nameRu: 'Охота', slug: 'hunting' },
+  { name: 'Funny Cats', nameRu: 'Смешные коты', slug: 'funny-cats', description: null },
+  { name: 'Cute Kittens', nameRu: 'Милые котята', slug: 'cute-kittens', description: null },
+  { name: 'Cat Compilations', nameRu: 'Подборки с котами', slug: 'cat-compilations', description: null },
+  { name: 'Cats vs Dogs', nameRu: 'Коты против собак', slug: 'cats-vs-dogs', description: null },
+  { name: 'Sleeping Cats', nameRu: 'Спящие коты', slug: 'sleeping-cats', description: null },
+  { name: 'Playful Cats', nameRu: 'Игривые коты', slug: 'playful-cats', description: null },
+  { name: 'Lazy Cats', nameRu: 'Ленивые коты', slug: 'lazy-cats', description: null },
+  { name: 'Hunting Cats', nameRu: 'Коты охотники', slug: 'hunting-cats', description: null },
+  { name: 'Jumping Cats', nameRu: 'Прыгающие коты', slug: 'jumping-cats', description: null },
+  { name: 'Derpy Cats', nameRu: 'Нелепые коты', slug: 'derpy-cats', description: null },
 ];
 
 const videos = [
@@ -32,7 +26,6 @@ const videos = [
     thumbnail: 'https://placekitten.com/640/360',
     duration: 15,
     categorySlug: 'funny-cats',
-    tagSlugs: ['funny', 'derpy'],
   },
   {
     title: 'Kitten First Steps',
@@ -43,7 +36,6 @@ const videos = [
     thumbnail: 'https://placekitten.com/641/360',
     duration: 30,
     categorySlug: 'cute-kittens',
-    tagSlugs: ['cute', 'amazing'],
   },
   {
     title: 'Cats Being Jerks Compilation',
@@ -54,7 +46,6 @@ const videos = [
     thumbnail: 'https://placekitten.com/642/360',
     duration: 180,
     categorySlug: 'cat-compilations',
-    tagSlugs: ['funny', 'amazing'],
   },
   {
     title: 'Cat vs Dog Battle',
@@ -65,7 +56,6 @@ const videos = [
     thumbnail: 'https://placekitten.com/643/360',
     duration: 45,
     categorySlug: 'cats-vs-dogs',
-    tagSlugs: ['funny', 'playful'],
   },
   {
     title: 'Sleeping Cat Sounds',
@@ -76,7 +66,6 @@ const videos = [
     thumbnail: 'https://placekitten.com/644/360',
     duration: 300,
     categorySlug: 'sleeping-cats',
-    tagSlugs: ['lazy', 'cute'],
   },
   {
     title: 'Cat Jumps Fail',
@@ -86,8 +75,7 @@ const videos = [
     url: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
     thumbnail: 'https://placekitten.com/645/360',
     duration: 60,
-    categorySlug: 'funny-cats',
-    tagSlugs: ['funny', 'jumping', 'derpy'],
+    categorySlug: 'jumping-cats',
   },
   {
     title: 'Tiny Kitten Meows',
@@ -98,7 +86,6 @@ const videos = [
     thumbnail: 'https://placekitten.com/646/360',
     duration: 20,
     categorySlug: 'cute-kittens',
-    tagSlugs: ['cute', 'amazing'],
   },
   {
     title: 'Cat Hunting Mouse',
@@ -108,8 +95,7 @@ const videos = [
     url: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
     thumbnail: 'https://placekitten.com/647/360',
     duration: 90,
-    categorySlug: 'cat-compilations',
-    tagSlugs: ['hunting', 'amazing'],
+    categorySlug: 'hunting-cats',
   },
   {
     title: 'Lazy Cat All Day',
@@ -119,8 +105,7 @@ const videos = [
     url: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
     thumbnail: 'https://placekitten.com/648/360',
     duration: 120,
-    categorySlug: 'sleeping-cats',
-    tagSlugs: ['lazy', 'funny'],
+    categorySlug: 'lazy-cats',
   },
   {
     title: 'Kitten Playing with Yarn',
@@ -130,8 +115,27 @@ const videos = [
     url: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
     thumbnail: 'https://placekitten.com/649/360',
     duration: 40,
-    categorySlug: 'cute-kittens',
-    tagSlugs: ['cute', 'playful'],
+    categorySlug: 'playful-cats',
+  },
+  {
+    title: 'Derpy Cat Zoomies',
+    titleRu: 'Нелепый кот бегает',
+    description: 'Cat having zoomies at 3am',
+    descriptionRu: 'Кот бегает ночью',
+    url: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+    thumbnail: 'https://placekitten.com/650/360',
+    duration: 25,
+    categorySlug: 'derpy-cats',
+  },
+  {
+    title: 'Funny Cat Tricks',
+    titleRu: 'Смешные трюки кота',
+    description: 'Cat doing amazing tricks',
+    descriptionRu: 'Кот показывает удивительные трюки',
+    url: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+    thumbnail: 'https://placekitten.com/651/360',
+    duration: 55,
+    categorySlug: 'funny-cats',
   },
 ];
 
@@ -164,25 +168,10 @@ async function seed() {
 
   console.log('Created categories');
 
-  // Create tags
-  for (const tag of tags) {
-    await prisma.tag.upsert({
-      where: { slug: tag.slug },
-      update: {},
-      create: tag,
-    });
-  }
-
-  console.log('Created tags');
-
   // Create videos
   for (const video of videos) {
     const category = await prisma.category.findUnique({
       where: { slug: video.categorySlug },
-    });
-
-    const tags = await prisma.tag.findMany({
-      where: { slug: { in: video.tagSlugs } },
     });
 
     const existingVideo = await prisma.video.findFirst({
@@ -201,7 +190,6 @@ async function seed() {
           thumbnail: video.thumbnail,
           duration: video.duration,
           categoryId: category!.id,
-          tags: { set: tags.map((t) => ({ id: t.id })) },
         },
       });
     } else {
@@ -213,7 +201,6 @@ async function seed() {
           thumbnail: video.thumbnail,
           duration: video.duration,
           categoryId: category!.id,
-          tags: { connect: tags.map((t) => ({ id: t.id })) },
         },
       });
     }

@@ -6,14 +6,13 @@ interface PaginationParams {
   limit?: number;
   search?: string;
   categoryId?: string;
-  tagId?: string;
 }
 
 @Injectable()
 export class VideosService {
   constructor(private prisma: PrismaService) {}
 
-  async findAll({ page, limit, search, categoryId, tagId }: PaginationParams) {
+  async findAll({ page, limit, search, categoryId }: PaginationParams) {
     const pageNum = page || 1;
     const limitNum = limit || 12;
     const skip = (pageNum - 1) * limitNum;
@@ -29,10 +28,6 @@ export class VideosService {
       where.categoryId = categoryId;
     }
 
-    if (tagId) {
-      where.tags = { some: { id: tagId } };
-    }
-
     const [videos, total] = await Promise.all([
       this.prisma.video.findMany({
         skip,
@@ -40,7 +35,6 @@ export class VideosService {
         where,
         include: {
           category: true,
-          tags: true,
         },
         orderBy: { createdAt: 'desc' },
       }),
@@ -61,30 +55,22 @@ export class VideosService {
   async findOne(id: string) {
     return this.prisma.video.findUnique({
       where: { id },
-      include: { category: true, tags: true },
+      include: { category: true },
     });
   }
 
   async create(data: any) {
-    const { tagIds, ...videoData } = data;
     return this.prisma.video.create({
-      data: {
-        ...videoData,
-        tags: tagIds ? { connect: tagIds.map((id: string) => ({ id })) } : [],
-      },
-      include: { category: true, tags: true },
+      data,
+      include: { category: true },
     });
   }
 
   async update(id: string, data: any) {
-    const { tagIds, ...videoData } = data;
     return this.prisma.video.update({
       where: { id },
-      data: {
-        ...videoData,
-        tags: tagIds ? { set: tagIds.map((id: string) => ({ id })) } : [],
-      },
-      include: { category: true, tags: true },
+      data,
+      include: { category: true },
     });
   }
 

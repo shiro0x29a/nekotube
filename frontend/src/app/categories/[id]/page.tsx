@@ -2,15 +2,15 @@
 
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'next/navigation';
-import { Container, SimpleGrid, Title, Text, Loader, Center, Box, Badge } from '@mantine/core';
+import { Container, SimpleGrid, Title, Loader, Center } from '@mantine/core';
 import { VideoCard } from '@/components';
-import { useCategoryBySlug } from '@/hooks/useQueries';
+import { useCategory } from '@/hooks/useQueries';
 
 export default function CategoryPage() {
   const { t } = useTranslation();
   const params = useParams();
-  const slug = params.slug as string;
-  const { data: category, isLoading } = useCategoryBySlug(slug);
+  const id = params.id as string;
+  const { data: category, isLoading } = useCategory(id);
 
   if (isLoading) {
     return (
@@ -32,12 +32,7 @@ export default function CategoryPage() {
 
   return (
     <Container py="xl">
-      <Box mb="lg">
-        <Title order={2}>{category.name}</Title>
-        {category.description && (
-          <Text mt="sm" c="dimmed">{category.description}</Text>
-        )}
-      </Box>
+      <Title order={2} mb="lg">{category.name}</Title>
 
       {category.videos && category.videos.length > 0 ? (
         <SimpleGrid cols={{ base: 1, sm: 2, md: 3, lg: 4 }} spacing="lg">
